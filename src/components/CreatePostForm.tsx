@@ -8,6 +8,7 @@ import { createPostSchema, type createPostSchemaType } from "@/lib/zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createPost } from "@/services/postService";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 
 interface props {
   plan: Iplan;
@@ -20,6 +21,7 @@ export default function CreatePostForm({ plan, closeDialog }: props) {
     resolver: zodResolver(createPostSchema),
     defaultValues: { title: "", content: "", image: "" },
   });
+  const queryClient = useQueryClient();
 
   async function onSubmit(data: createPostSchemaType) {
     if (!data.image) {
@@ -30,6 +32,7 @@ export default function CreatePostForm({ plan, closeDialog }: props) {
 
     if (res.success) {
       form.reset();
+      queryClient.invalidateQueries({ queryKey: ["user-posts"] });
       toast.success("Post created successfully.");
       closeDialog();
     } else {
