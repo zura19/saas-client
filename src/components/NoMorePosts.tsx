@@ -57,7 +57,7 @@ export default function NoMorePosts() {
           <Link to={"/pricing"}>Upgrade</Link>
         </Button>
       </div>
-      <div className="blur-sm space-y-5">
+      <div className="blur-sm pointer-events-none space-y-5">
         {dummyPosts.map((p, index) => (
           <Post
             tag={["WeDontNeedTag"]}

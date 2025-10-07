@@ -5,7 +5,7 @@ const api = import.meta.env.VITE_API_URL;
 
 export async function getPosts(
   query: string
-): Promise<{ success: true; posts: Ipost[] }> {
+): Promise<{ success: true; posts: Ipost[]; nextPage: number | null }> {
   try {
     const res = await fetch(`${api}/post?${query}`, {
       method: "GET",

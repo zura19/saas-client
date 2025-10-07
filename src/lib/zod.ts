@@ -11,7 +11,9 @@ export type signUpSchemaType = z.infer<typeof signUpSchema>;
 
 export const loginSchema = z.object({
   email: z.email({ error: "email is required" }),
-  password: z.string({ error: "Password is required" }),
+  password: z
+    .string({ error: "Password is required" })
+    .min(1, { error: "Password is required" }),
 });
 export type loginSchemaType = z.infer<typeof loginSchema>;
 

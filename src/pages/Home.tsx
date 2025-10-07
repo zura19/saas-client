@@ -22,7 +22,7 @@ export default function Home() {
             </span>
             Product OS
           </h1>
-          <p>A suit of tools to help you build products faster</p>
+          <p>A free and open source posts management tool</p>
           <Button onClick={scrollToPlans} size="lg" className="font-bold ">
             Show Prices
           </Button>
