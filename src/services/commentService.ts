@@ -3,16 +3,21 @@ import type { Icomment } from "@/types/commentType";
 const api = import.meta.env.VITE_API_URL;
 
 export async function getComments(
-  postId: string
-): Promise<{ success: boolean; comments: Icomment[] }> {
+  postId: string,
+  page: number,
+  limit: number
+): Promise<{ success: boolean; comments: Icomment[]; nextPage: number }> {
   try {
-    const res = await fetch(`${api}/comment/${postId}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-    });
+    const res = await fetch(
+      `${api}/comment/${postId}?page=${page}&limit=${limit}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      }
+    );
 
     if (!res.ok) {
       const err = await res.json();
