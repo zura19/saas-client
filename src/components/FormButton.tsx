@@ -41,8 +41,8 @@ export default function FormButton({
       disabled={disabled || isLoading}
       className={` ${className}`}
     >
-      {isLoading && children}
-      {!isLoading && (
+      {!isLoading && children}
+      {isLoading && (
         <p className="flex items-center gap-1">
           <Spinner className={`size-4.5 ${spinnerClassName}`} />
           <span>{loadingText}</span>
