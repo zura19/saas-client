@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import FormButton from "@/components/FormButton";
 import Wrapper from "@/components/Wrapper";
 import useChangePlan from "@/hooks/useChangePlan";
 import { formatPrice } from "@/utils/numberUtils";
@@ -27,9 +27,14 @@ export default function ChangePlan() {
         <p className="font-bold"> {formatPrice(pricing?.price as number)} </p>
       </div>
 
-      <Button onClick={() => changePlan()} disabled={isPending}>
-        {isPending ? "Switching..." : "Switch Plan"}
-      </Button>
+      <FormButton
+        type="button"
+        onClick={() => changePlan()}
+        isLoading={isPending}
+        loadingText="Switching..."
+      >
+        Swith Plan
+      </FormButton>
     </Wrapper>
   );
 }

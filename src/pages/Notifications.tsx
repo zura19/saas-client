@@ -51,6 +51,7 @@ export default function Notifications() {
                   type="button"
                   variant={"outline"}
                   isLoading={isPending}
+                  loadingText="Recieving..."
                   onClick={() =>
                     add({
                       balance: notification.balanceToAdd,

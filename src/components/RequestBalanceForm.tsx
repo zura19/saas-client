@@ -48,8 +48,12 @@ export default function RequestBalanceForm({ closeDialog }: props) {
           label="Balance"
         />
 
-        <FormButton type="submit" isLoading={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Sending..." : "Send"}
+        <FormButton
+          type="submit"
+          isLoading={form.formState.isSubmitting}
+          loadingText="Sending..."
+        >
+          Send
         </FormButton>
       </form>
     </Form>

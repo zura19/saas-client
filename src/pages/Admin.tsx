@@ -56,6 +56,7 @@ export default function Admin() {
                       type="button"
                       variant={"outline"}
                       isLoading={isApplying}
+                      loadingText="Applying..."
                       onClick={() => apply(request.id)}
                     >
                       Accept
@@ -63,6 +64,7 @@ export default function Admin() {
                     <FormButton
                       type="button"
                       isLoading={isDeleting}
+                      loadingText="Deleting..."
                       variant={"destructive"}
                       onClick={() => deleteRequest(request.id)}
                     >

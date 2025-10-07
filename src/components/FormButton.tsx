@@ -17,6 +17,7 @@ interface Props {
     | "link";
   size?: "default" | "sm" | "lg" | "icon";
   spinnerClassName?: string;
+  loadingText: string;
 }
 
 export default function FormButton({
@@ -26,6 +27,7 @@ export default function FormButton({
   type = "button",
   disabled,
   isLoading,
+  loadingText,
   variant = "default",
   size = "default",
   spinnerClassName,
@@ -39,8 +41,13 @@ export default function FormButton({
       disabled={disabled || isLoading}
       className={` ${className}`}
     >
-      {!isLoading && children}
-      {isLoading && <Spinner className={`size-5 ${spinnerClassName}`} />}
+      {isLoading && children}
+      {!isLoading && (
+        <p className="flex items-center gap-1">
+          <Spinner className={`size-4.5 ${spinnerClassName}`} />
+          <span>{loadingText}</span>
+        </p>
+      )}
     </Button>
   );
 }

@@ -66,6 +66,7 @@ export default function CreateCommentForm({ postId }: props) {
         <FormButton
           type="submit"
           className=" rounded-l-none h-10"
+          loadingText="Sending..."
           isLoading={form.formState.isSubmitting}
         >
           <Send className="" />

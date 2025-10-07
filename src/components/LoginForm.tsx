@@ -55,6 +55,7 @@ export default function LoginForm({
                 type="submit"
                 className="w-full font-bold"
                 isLoading={form.formState.isSubmitting}
+                loadingText="Logging in..."
               >
                 Login
               </FormButton>

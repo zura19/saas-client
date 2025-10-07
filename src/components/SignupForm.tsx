@@ -64,6 +64,7 @@ export default function SignupForm({
                 type="submit"
                 className="w-full font-bold"
                 isLoading={form.formState.isSubmitting}
+                loadingText="Signing up..."
               >
                 Signup
               </FormButton>

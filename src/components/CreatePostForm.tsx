@@ -71,7 +71,11 @@ export default function CreatePostForm({ plan, closeDialog }: props) {
           />
         )}
 
-        <FormButton type="submit" isLoading={form.formState.isSubmitting}>
+        <FormButton
+          loadingText="Submitting..."
+          type="submit"
+          isLoading={form.formState.isSubmitting}
+        >
           Submit
         </FormButton>
       </form>
