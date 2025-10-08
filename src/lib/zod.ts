@@ -31,7 +31,7 @@ export const createPostSchema = z.object({
     .string({ error: "Content is required" })
     .min(3, { error: "Content must be at least 3 characters" })
     .max(150, { error: "Content must be at most 150 characters" }),
-  image: z.optional(z.string()),
+  image: z.optional(z.file()),
 });
 export type createPostSchemaType = z.infer<typeof createPostSchema>;
 

@@ -8,6 +8,7 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Input } from "./ui/input";
+import FormImageUploader from "./FormImageUploader";
 
 interface props {
   name: string;
@@ -40,12 +41,22 @@ export default function FormInput({
         <FormItem className={`grid gap-2 ${itemClassName}`}>
           <FormLabel className={` ${labelClassName}`}>{label}</FormLabel>
           <FormControl>
-            <Input
-              type={type}
-              className={` ${inputClassName}`}
-              placeholder={placeholder}
-              {...field}
-            />
+            {type === "file" ? (
+              <FormImageUploader
+                type={type}
+                name={name}
+                placeholder={placeholder}
+                field={field}
+                inputClassName={inputClassName}
+              />
+            ) : (
+              <Input
+                type={type}
+                className={` ${inputClassName}`}
+                placeholder={placeholder}
+                {...field}
+              />
+            )}
           </FormControl>
           <FormDescription>{description}</FormDescription>
           <FormMessage />

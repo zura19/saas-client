@@ -19,7 +19,7 @@ interface props {
 export default function CreatePostForm({ plan, closeDialog }: props) {
   const form = useForm<createPostSchemaType>({
     resolver: zodResolver(createPostSchema),
-    defaultValues: { title: "", content: "", image: "" },
+    defaultValues: { title: "", content: "" },
   });
   const queryClient = useQueryClient();
 
@@ -27,7 +27,6 @@ export default function CreatePostForm({ plan, closeDialog }: props) {
     if (!data.image) {
       delete data.image;
     }
-    console.log(data);
     const res = await createPost(data);
 
     if (res.success) {
@@ -66,7 +65,7 @@ export default function CreatePostForm({ plan, closeDialog }: props) {
             control={form.control}
             name="image"
             placeholder="Image"
-            type="text"
+            type="file"
             label="Image"
           />
         )}

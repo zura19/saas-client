@@ -30,13 +30,22 @@ export async function getPosts(
 
 export async function createPost(body: createPostSchemaType) {
   try {
+    const formData = new FormData();
+    formData.append("title", body.title);
+    formData.append("content", body.content);
+    if (body.image) {
+      formData.append("file", body?.image);
+    }
+
+    console.log(formData.get("file"));
     const res = await fetch(`${api}/post`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
+
+      // headers: {
+      //   "Content-Type": "application/json",
+      // },
       credentials: "include",
+      body: formData,
     });
 
     const data = await res.json();

@@ -15,14 +15,18 @@ export default function Home() {
       <div className="gradient">
         <Wrapper className=" flex flex-col items-center gap-5 text-center h-[90dvh] py-12 ">
           <h1 className="text-5xl font-extrabold">
-            The
+            Start Free.
             <span className="text-primary drop-shadow-black/40 drop-shadow-md">
               {" "}
-              Open Source{" "}
+              Upgrade{" "}
             </span>
-            Product OS
+            When You’re Ready.
           </h1>
-          <p>A free and open source posts management tool</p>
+          <p>
+            Our platform helps you share, discuss, and connect effortlessly.
+            From Free to Premium, every plan is designed to give you more
+            freedom, reach, and control over your experience.
+          </p>
           <Button onClick={scrollToPlans} size="lg" className="font-bold ">
             Show Prices
           </Button>
