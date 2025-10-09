@@ -18,7 +18,7 @@ export default function useInfinitePosts(
     hasNextPage,
     isFetchingNextPage,
   } = useInfiniteQuery({
-    queryKey: tag,
+    queryKey: [...tag, user?.id],
     initialPageParam: 1,
     queryFn: ({ pageParam }) => getPosts(`${q}&page=${pageParam}`),
     getNextPageParam: (lastPage) => lastPage.nextPage,

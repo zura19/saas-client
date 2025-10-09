@@ -40,10 +40,6 @@ export async function createPost(body: createPostSchemaType) {
     console.log(formData.get("file"));
     const res = await fetch(`${api}/post`, {
       method: "POST",
-
-      // headers: {
-      //   "Content-Type": "application/json",
-      // },
       credentials: "include",
       body: formData,
     });
@@ -52,7 +48,6 @@ export async function createPost(body: createPostSchemaType) {
     return data;
   } catch (error) {
     console.log(error);
-
     throw error;
   }
 }
