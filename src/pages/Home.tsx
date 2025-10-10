@@ -44,7 +44,7 @@ export default function Home() {
           <div className=" sm:block relative aspect-square sm:h-full max-h-[300px] mt-auto w-full overflow-hidden">
             <img
               className="object-contain w-full h-full"
-              src="/src/assets/hero.svg"
+              src="/hero.svg"
               alt="hero"
             />
           </div>
