@@ -18,6 +18,20 @@ const initialState: Icard[] = [
 
   {
     id: 2,
+    plan: "PRO",
+    price: 9,
+    description: "For using once in a week",
+    pros: [
+      "Personal account",
+      "Request balance",
+      "5 posts to create per day",
+      "20 posts to see per day",
+      "Bookmark posts",
+    ],
+    cons: ["Comment on posts", "Image uploading"],
+  },
+  {
+    id: 3,
     plan: "PREMIUM",
     price: 49,
     description: "For using every day",
@@ -31,20 +45,6 @@ const initialState: Icard[] = [
       "Image uploading",
     ],
     cons: [],
-  },
-  {
-    id: 3,
-    plan: "PRO",
-    price: 9,
-    description: "For using once in a week",
-    pros: [
-      "Personal account",
-      "Request balance",
-      "5 posts to create per day",
-      "20 posts to see per day",
-      "Bookmark posts",
-    ],
-    cons: ["Comment on posts", "Image uploading"],
   },
 ];
 

@@ -21,9 +21,8 @@ interface Props {
 export default function PricingCard({ card }: Props) {
   const cardClass = {
     FREE: "",
-    PRO: "",
-    PREMIUM:
-      " bg-gradient-to-b  from-primary/20 to-primary/0 shadow-lg shadow-primary/30",
+    PRO: " bg-gradient-to-b  from-primary/20 to-primary/0 shadow-lg shadow-primary/30",
+    PREMIUM: "",
   };
 
   return (
