@@ -3,7 +3,9 @@ import type { Iuser } from "@/types/userType";
 // import { toast } from "sonner";
 const api = import.meta.env.VITE_API_URL;
 
-type signupResType = { success: true } | { success: false; message: string };
+type signupResType =
+  | { success: true; message: string }
+  | { success: false; message: string };
 
 export async function signUpService(
   values: signUpSchemaType
@@ -66,6 +68,27 @@ export async function logout() {
       throw new Error(err.message || "Failed to logout");
     }
 
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}
+
+export async function verifyEmail(token: string) {
+  try {
+    const res = await fetch(`${api}/auth/verify/${token}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || "Failed to verify email");
+    }
     const data = await res.json();
     return data;
   } catch (error) {

@@ -13,6 +13,7 @@ import Admin from "./pages/Admin";
 import Notifications from "./pages/Notifications";
 import UserPosts from "./pages/UserPosts";
 import Bookmarks from "./pages/Bookmarks";
+import Verify from "./pages/Verify";
 
 function App() {
   const { user } = useUser();
@@ -62,6 +63,10 @@ function App() {
           <Route
             path="/signup"
             element={user ? <Navigate to="/" /> : <Signup />}
+          />
+          <Route
+            path="verify/:token"
+            element={user ? <Navigate to="/login" /> : <Verify />}
           />
         </Route>
       </Routes>
