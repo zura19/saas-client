@@ -3,8 +3,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import useUser from "./useUser";
 
 export default function useInfinitePosts(
-  logged: boolean,
-  bookmarks: boolean,
+  type: "logged" | "bookmarks" | undefined,
   tag: string[],
   q: string
 ) {
@@ -30,8 +29,7 @@ export default function useInfinitePosts(
     !isLoading &&
     data?.pages &&
     user?.plan !== "PREMIUM" &&
-    !logged &&
-    !bookmarks &&
+    !type &&
     !hasNextPage &&
     data?.pages[0].posts.length > 3;
 

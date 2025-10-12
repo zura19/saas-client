@@ -2,18 +2,25 @@ import type { Irequest } from "@/types/requestType";
 
 const api = import.meta.env.VITE_API_URL;
 
-export async function getRequests(): Promise<{
+export async function getRequests(
+  page: number,
+  limit?: number
+): Promise<{
   success: boolean;
   requests: Irequest[];
+  nextPage: number | null;
 }> {
   try {
-    const res = await fetch(`${api}/request`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-    });
+    const res = await fetch(
+      `${api}/request?page=${page || 1}&limit=${limit || 10}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      }
+    );
 
     if (!res.ok) {
       const err = await res.json();

@@ -9,18 +9,13 @@ import useInfinitePosts from "@/hooks/useInfinitePosts";
 import LoadMore from "./LoadMore";
 
 interface props {
-  logged?: boolean;
-  bookmarks?: boolean;
+  type?: "logged" | "bookmarks";
   tag?: string[];
 }
 
-export default function PostList({
-  logged = false,
-  bookmarks = false,
-  tag = ["posts"],
-}: props) {
+export default function PostList({ type, tag = ["posts"] }: props) {
   const { user } = useUser();
-  const query = `logged=${logged}&bookmarks=${bookmarks}`;
+  const query = type ? `type=${type}` : "";
   const {
     empty,
     renderUpgradePlan,
@@ -30,7 +25,7 @@ export default function PostList({
     fetchNextPage,
     isFetchingNextPage,
     hasNextPage,
-  } = useInfinitePosts(logged, bookmarks, tag, query);
+  } = useInfinitePosts(type, tag, query);
 
   if (empty)
     return (

@@ -1,26 +1,27 @@
 import { EmptyComponent } from "@/components/Empty";
-import FormButton from "@/components/FormButton";
+import LoadMore from "@/components/LoadMore";
+import Request from "@/components/Request";
 import { NotificationRequestSkeleton } from "@/components/skeletons/NotificationRequestSkeleton";
 import Wrapper from "@/components/Wrapper";
 import useRequest from "@/hooks/useRequest";
-import { formatPrice } from "@/utils/numberUtils";
 import { Send } from "lucide-react";
 
 export default function Admin() {
   const {
+    requests,
     isLoading,
     error,
-    data,
+    hasFirstPage,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
     apply,
     isApplying,
     deleteRequest,
     isDeleting,
   } = useRequest();
 
-  const renderEmpty =
-    !isLoading && data?.requests && data?.requests?.length === 0;
-
-  if (renderEmpty) {
+  if (!isLoading && !hasFirstPage) {
     return (
       <EmptyComponent title="No requests" description="No requests found">
         <Send />
@@ -35,47 +36,28 @@ export default function Admin() {
 
         {isLoading && <NotificationRequestSkeleton length={7} />}
         {error && <p>{error.message}</p>}
-        {data && (
+        {requests && (
           <ul className="divide-y">
-            {data.requests.map((request) => (
-              <li
+            {requests.map((request) => (
+              <Request
                 key={request.id}
-                className="justify-between items-center py-4 gap-5 sm:flex sm:gap-0 "
-              >
-                <p>
-                  <span className="font-bold">{request.user.name}</span>{" "}
-                  <span className="text-muted-foreground">
-                    ({request.user.email})
-                  </span>
-                  <span> requested {formatPrice(request.balance)}</span>
-                </p>
-                {request.applied && <p>Accepted</p>}
-                {!request.applied && (
-                  <div className=" flex gap-2">
-                    <FormButton
-                      type="button"
-                      variant={"outline"}
-                      isLoading={isApplying}
-                      loadingText="Applying..."
-                      onClick={() => apply(request.id)}
-                    >
-                      Accept
-                    </FormButton>
-                    <FormButton
-                      type="button"
-                      isLoading={isDeleting}
-                      loadingText="Deleting..."
-                      variant={"destructive"}
-                      onClick={() => deleteRequest(request.id)}
-                    >
-                      Decline
-                    </FormButton>
-                  </div>
-                )}
-              </li>
+                request={request}
+                apply={apply}
+                isApplying={isApplying}
+                deleteRequest={deleteRequest}
+                isDeleting={isDeleting}
+              />
             ))}
           </ul>
         )}
+
+        <LoadMore
+          hasNextPage={hasNextPage}
+          isFetchingNextPage={isFetchingNextPage}
+          fetchNextPage={fetchNextPage}
+        >
+          Load More
+        </LoadMore>
       </div>
     </Wrapper>
   );

@@ -1,9 +1,8 @@
 import { EmptyComponent } from "@/components/Empty";
-import FormButton from "@/components/FormButton";
+import Notification from "@/components/Notification";
 import { NotificationRequestSkeleton } from "@/components/skeletons/NotificationRequestSkeleton";
 import Wrapper from "@/components/Wrapper";
 import useNotification from "@/hooks/useNotification";
-import { formatPrice } from "@/utils/numberUtils";
 import { BellIcon } from "lucide-react";
 
 export default function Notifications() {
@@ -34,35 +33,12 @@ export default function Notifications() {
       {notifications && (
         <ul className="divide-y">
           {notifications.notifications.map((notification) => (
-            <li
+            <Notification
               key={notification.id}
-              className="flex justify-between items-center py-4 "
-            >
-              <p>
-                <span className="">Your requst</span>{" "}
-                <span className="font-bold">
-                  {formatPrice(notification.balanceToAdd)}{" "}
-                </span>
-                <span>Has been accepted!</span>
-              </p>
-
-              <div>
-                <FormButton
-                  type="button"
-                  variant={"outline"}
-                  isLoading={isPending}
-                  loadingText="Recieving..."
-                  onClick={() =>
-                    add({
-                      balance: notification.balanceToAdd,
-                      notificationId: notification.id,
-                    })
-                  }
-                >
-                  Recieve
-                </FormButton>
-              </div>
-            </li>
+              notification={notification}
+              isPending={isPending}
+              add={add}
+            />
           ))}
         </ul>
       )}

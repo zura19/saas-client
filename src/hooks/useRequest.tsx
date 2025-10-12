@@ -1,4 +1,8 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   applyRequest,
   declineRequest,
@@ -8,10 +12,23 @@ import { toast } from "sonner";
 
 export default function useRequest() {
   const queryClient = useQueryClient();
-  const { data, isLoading, error, refetch } = useQuery({
-    queryKey: ["requests"],
-    queryFn: () => getRequests(),
+
+  const {
+    data,
+    isLoading,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
+    queryKey: [`requests`],
+    initialPageParam: 1,
+    queryFn: ({ pageParam }) => getRequests(pageParam, 10),
+    getNextPageParam: (lastPage) => lastPage.nextPage,
   });
+
+  const requests = data?.pages.flatMap((page) => page.requests) || [];
+  const hasFirstPage = data?.pages && data?.pages[0]?.requests.length > 0;
 
   const {
     mutateAsync: apply,
@@ -40,10 +57,13 @@ export default function useRequest() {
   });
 
   return {
-    data,
+    requests,
     isLoading,
     error,
-    refetch,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+    hasFirstPage,
     apply,
     isApplying,
     applyError,

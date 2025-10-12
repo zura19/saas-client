@@ -44,11 +44,11 @@ export default function FormImageUploader({
         </Button>
       ) : (
         <div className="flex items-center gap-2">
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-2 flex items-center gap-2 bg-red-500">
             <img
               src={URL.createObjectURL(field.value)}
               alt="Preview"
-              className="h-10 w-10 rounded-full"
+              className="object-cover h-10 w-10 rounded-full"
             />
           </div>
           <Button variant={"link"} onClick={() => field.onChange(undefined)}>
