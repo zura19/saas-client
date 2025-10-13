@@ -13,7 +13,11 @@ import { Button } from "./ui/button";
 import RequestBalanceForm from "./RequestBalanceForm";
 import { useState } from "react";
 
-export default function RequestBalanceDialog() {
+interface props {
+  children?: React.ReactNode;
+}
+
+export default function RequestBalanceDialog({ children }: props) {
   const { user } = useUser();
   const [open, setOpen] = useState(false);
   function closeDialog() {
@@ -23,9 +27,11 @@ export default function RequestBalanceDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger className="text-start max-w-full cursor-pointer" asChild>
-        <Button size={"sm"} className="h-4.5 w-full text-xs rounded-full">
-          Request
-        </Button>
+        {children || (
+          <Button size={"sm"} className="h-4.5 w-full text-xs rounded-full">
+            Request
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
@@ -35,8 +41,8 @@ export default function RequestBalanceDialog() {
             your request and if approved, you will get a notification.
           </DialogDescription>
           <div className="flex items-center justify-between border-b py-1">
-            <Link to={`/profile`} className="flex items-center gap-1">
-              <UserAvatar />
+            <Link to={`/profile`} className="flex items-center gap-2">
+              <UserAvatar fallbackClassName="text-sm" />
               <p className="text-sm font-semibold">{user?.name}</p>
             </Link>
             <p className="text-xs text-muted-foreground"> {user?.plan}</p>

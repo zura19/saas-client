@@ -3,17 +3,17 @@ import useUser from "@/hooks/useUser";
 
 interface props {
   className?: string;
+  fallbackClassName?: string;
 }
 
-export default function UserAvatar({ className }: props) {
+export default function UserAvatar({ className, fallbackClassName }: props) {
   const { user } = useUser();
   return (
-    <Avatar className={`bg-white p-0.5 ${className}`}>
-      <AvatarImage
-        src="https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png"
-        alt={user?.name + " profile image"}
-      ></AvatarImage>
-      <AvatarFallback>{user?.name?.charAt(0)}</AvatarFallback>
+    <Avatar className={`bg-white ${className}`}>
+      <AvatarImage src={"/placeholder.svg"} alt={user?.name} />
+      <AvatarFallback className={`text-lg font-medium ${fallbackClassName}`}>
+        {user?.name.charAt(0).toUpperCase()}
+      </AvatarFallback>
     </Avatar>
   );
 }

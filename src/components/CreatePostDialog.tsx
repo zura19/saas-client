@@ -27,8 +27,8 @@ export default function CreatePostDialog() {
           <DialogTitle>Create Post</DialogTitle>
           <DialogDescription></DialogDescription>
           <div className="flex items-center justify-between border-b py-1">
-            <Link to={`/profile`} className="flex items-center gap-1">
-              <UserAvatar />
+            <Link to={`/profile`} className="flex items-center gap-2">
+              <UserAvatar fallbackClassName="text-sm" />
               <p className="text-sm font-semibold">{user?.name}</p>
             </Link>
             <p className="text-xs text-muted-foreground"> {user?.plan}</p>
