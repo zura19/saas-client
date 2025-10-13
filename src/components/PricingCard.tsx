@@ -3,22 +3,26 @@ import {
   CardAction,
   CardContent,
   CardDescription,
-  // CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { formatPrice } from "@/utils/numberUtils";
 import { type Icard } from "@/types/cardType";
-import { Check, X } from "lucide-react";
-// import { Button } from "./ui/button";
-// import { Link } from "react-router-dom";
 import PricingCardFooter from "./PricingCardFooter";
+import { Badge } from "./ui/badge";
+import PricingCardProsAndCons from "./PricingCardProsAndCons";
 
 interface Props {
   card: Icard;
+  size?: "sm" | "lg";
+  contentClassName?: string;
 }
 
-export default function PricingCard({ card }: Props) {
+export default function PricingCard({
+  card,
+  size = "sm",
+  contentClassName,
+}: Props) {
   const cardClass = {
     FREE: "",
     PRO: " bg-gradient-to-b  from-primary/20 to-primary/0 shadow-lg shadow-primary/30",
@@ -28,36 +32,26 @@ export default function PricingCard({ card }: Props) {
   return (
     <Card className={`${cardClass[card.plan]} `}>
       <CardHeader>
-        <CardTitle className="text-xl">
-          {card.plan.replace(
-            card.plan.at(0) as string,
-            card.plan.at(0)?.toUpperCase() as string
-          )}
+        <CardTitle className={`${size === "lg" ? "text-2xl" : "text-xl"}`}>
+          {card.plan}
         </CardTitle>
         <CardDescription>{card.description}</CardDescription>
-        <CardAction className="font-bold">{formatPrice(card.price)}</CardAction>
+        <CardAction className="font-bold">
+          {size === "sm" ? (
+            formatPrice(card.price)
+          ) : (
+            <Badge variant="secondary" className="font-bold text-lg px-3 py-2">
+              {formatPrice(card.price)}
+            </Badge>
+          )}
+        </CardAction>
       </CardHeader>
-      <CardContent>
-        {card.pros.map((pro, index) => (
-          <p className="flex items-center gap-2" key={index}>
-            <Check className="size-4" />
-            <span>{pro}</span>
-          </p>
-        ))}
 
-        {card.cons.length > 0 && (
-          <>
-            {card.cons.map((con, index) => (
-              <p key={index} className="flex items-center gap-2">
-                <X className="size-4" />
-                <s>{con}</s>
-              </p>
-            ))}
-          </>
-        )}
+      <CardContent className={` ${contentClassName}`}>
+        <PricingCardProsAndCons pros={card.pros} cons={card.cons} size={size} />
       </CardContent>
 
-      <PricingCardFooter plan={card.plan} />
+      {size === "sm" && <PricingCardFooter plan={card.plan} />}
     </Card>
   );
 }

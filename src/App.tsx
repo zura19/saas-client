@@ -14,6 +14,8 @@ import Notifications from "./pages/Notifications";
 import UserPosts from "./pages/UserPosts";
 import Bookmarks from "./pages/Bookmarks";
 import Verify from "./pages/Verify";
+import { EmptyComponent } from "./components/Empty";
+import { Ban } from "lucide-react";
 
 function App() {
   const { user } = useUser();
@@ -52,7 +54,17 @@ function App() {
             path="/admin"
             element={user?.role === "ADMIN" ? <Admin /> : <Navigate to="/" />}
           />
-          <Route path="*" element={<p>404</p>} />
+          <Route
+            path="*"
+            element={
+              <EmptyComponent
+                title="404 Not Found"
+                description="Page not found"
+              >
+                <Ban />
+              </EmptyComponent>
+            }
+          />
         </Route>
 
         <Route>

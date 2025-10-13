@@ -4,13 +4,25 @@ import useChangePlan from "@/hooks/useChangePlan";
 import { formatPrice } from "@/utils/numberUtils";
 import { Navigate, useParams } from "react-router-dom";
 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import UserBalance from "@/components/UserBalance";
+import PricingCard from "@/components/PricingCard";
+
 const plans = ["free", "pro", "premium"];
 
 export default function ChangePlan() {
   const { plan } = useParams();
-  const { user, changePlan, isPending, pricing } = useChangePlan();
+  const { user, changePlan, isPending, activePlan, canAfford } =
+    useChangePlan();
 
-  if (!plans.includes(plan as string)) return <Navigate to="/pricing" />;
+  if (!plans.includes(plan as string) || !activePlan || !user)
+    return <Navigate to="/pricing" />;
 
   if (user?.plan.toLowerCase() === plan)
     return (
@@ -20,21 +32,44 @@ export default function ChangePlan() {
     );
 
   return (
-    <Wrapper className=" py-9">
-      <div>
-        <h1 className="text-2xl font-bold">Switch to {plan} plan</h1>
-        <p>{pricing?.description}</p>
-        <p className="font-bold"> {formatPrice(pricing?.price as number)} </p>
-      </div>
+    <Wrapper className=" py-9 space-y-6">
+      <PricingCard contentClassName="space-y-6" card={activePlan} size="lg" />
 
-      <FormButton
-        type="button"
-        onClick={() => changePlan()}
-        isLoading={isPending}
-        loadingText="Switching..."
-      >
-        Swith Plan
-      </FormButton>
+      <Card>
+        <CardHeader>
+          <CardTitle>Your Balance</CardTitle>
+          <CardDescription>
+            Check if you have sufficient balance to purchase this plan
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <UserBalance balance={user?.balance} />
+
+          {!canAfford && (
+            <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-4">
+              <p className="text-sm text-destructive">
+                Insufficient balance. You need{" "}
+                {formatPrice(activePlan?.price - user?.balance)} more to
+                purchase this plan.
+              </p>
+            </div>
+          )}
+
+          <FormButton
+            type="button"
+            onClick={() => changePlan()}
+            isLoading={isPending}
+            loadingText="Purchaseing..."
+            className="w-full font-bold"
+            size="lg"
+            disabled={!canAfford}
+          >
+            {canAfford
+              ? `Purchase for ${formatPrice(activePlan?.price as number)}`
+              : "Insufficient Balance"}
+          </FormButton>
+        </CardContent>
+      </Card>
     </Wrapper>
   );
 }

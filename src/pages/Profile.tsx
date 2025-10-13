@@ -11,10 +11,10 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { CreditCard, Wallet } from "lucide-react";
-import RequestBalanceDialog from "@/components/RequestBalanceDialog";
+import { CreditCard } from "lucide-react";
 import { Link } from "react-router-dom";
 import ProfileActions from "@/components/ProfileActions";
+import UserBalance from "@/components/UserBalance";
 
 export default function Profile() {
   const { user } = useUser();
@@ -57,18 +57,7 @@ export default function Profile() {
 
           <Separator />
 
-          <div className="rounded-lg border bg-muted/50 p-4 flex flex-col gap-2 items-center sm:gap-0 sm:flex-row sm:justify-between">
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Current Balance</p>
-              <p className="text-2xl font-bold">${user.balance.toFixed(2)}</p>
-            </div>
-            <RequestBalanceDialog>
-              <Button variant="outline">
-                <Wallet className="mr-2 h-4 w-4" />
-                Request Balance
-              </Button>
-            </RequestBalanceDialog>
-          </div>
+          <UserBalance balance={user.balance} />
         </CardContent>
       </Card>
 

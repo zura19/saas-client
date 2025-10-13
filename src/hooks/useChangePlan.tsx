@@ -9,9 +9,11 @@ import { toast } from "sonner";
 export default function useChangePlan() {
   const { plan } = useParams();
   const { user } = useUser();
-  const pricing = useAppSelector((state) =>
+  const activePlan = useAppSelector((state) =>
     state.pricing.find((c) => c.plan.toLocaleLowerCase() === plan)
   );
+
+  const canAfford = user && activePlan && user.balance >= activePlan.price;
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -19,8 +21,8 @@ export default function useChangePlan() {
   const { mutateAsync: changePlan, isPending } = useMutation({
     mutationFn: () =>
       changePlanService({
-        price: pricing?.price as number,
-        plan: pricing?.plan.toLocaleUpperCase() as string,
+        price: activePlan?.price as number,
+        plan: activePlan?.plan.toLocaleUpperCase() as string,
       }),
 
     onSuccess: (data) => {
@@ -36,5 +38,5 @@ export default function useChangePlan() {
     },
   });
 
-  return { changePlan, isPending, pricing, user };
+  return { changePlan, isPending, activePlan, user, canAfford };
 }
